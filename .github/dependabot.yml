@@ -1,0 +1,16 @@
+# Keeps bun.lock and the base image current. Without this the lockfile only changed by hand, so
+# the image kept a vulnerable vite (CVE-2026-140097) long after a fix shipped.
+# Security updates open as soon as an advisory is published; the rest come weekly, grouped.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
